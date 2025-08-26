@@ -1,5 +1,7 @@
 package com.generation.entities;
 
+import java.util.ArrayList;
+
 /**
  * Una classe è un insieme di studenti
 	ha come proprietà:
@@ -11,7 +13,37 @@ package com.generation.entities;
  */
 public class Classroom
 {
+    private int year;
+    private char section;
 
+    private ArrayList<Student> students;
+
+    public Classroom (int year,char section)
+    {
+        this.year = year;
+        this.section = section;
+        this.students =new ArrayList<>();
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+    public char getSection() {
+        return section;
+    }
+
+    public void setSection(char section) {
+        this.section = section;
+    }
+
+    public ArrayList<Student> getStudents() {
+        return students;
+    }
 	/**
 	 * TODO
 	 * Come quello nei treni per aggiungere ticket a Route
@@ -19,16 +51,23 @@ public class Classroom
 	 */
 	public void addStudent(Student s)
 	{
-
+        if (s != null && !students.contains(s))
+        {
+            students.add(s);
+            s.setClassroom(this);
+        }
 	}
-
 	/**
 	 * TODO
 	 * Voglio il numero di studenti che passano l'anno
 	 */
 	public int numberPromoted()
 	{
-		return 0;
+		int count=0;
+        for (Student s: students)
+            if (s.isPromoted())
+                count ++;
+        return count;
 	}
 
 	/**
@@ -38,6 +77,16 @@ public class Classroom
 	 */
 	public double percentagePromoted()
 	{
-		return 0;
+		if (students.isEmpty())
+            return 0;
+        return (double) numberPromoted() / students.size();
 	}
+    public String toString()
+    {
+        return "Classroom{" +
+                "year=" + year +
+                ", section=" + section +
+                ", students=" + students.size() +
+                '}';
+    }
 }

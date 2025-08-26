@@ -12,7 +12,19 @@ public class RepositoryMarkCsv
 	private ArrayList<Mark> content = new ArrayList<>();
 	private String fileName;
 
-	public RepositoryMarkCsv(String fileName)
+
+    private long studentId; // per repository CSV
+
+    public long getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(long studentId) {
+        this.studentId = studentId;
+    }
+
+
+    public RepositoryMarkCsv(String fileName)
 	{
 		this.fileName = fileName;
 
@@ -53,8 +65,19 @@ public class RepositoryMarkCsv
 	 */
 	private void convertAndAddRow(String row)
 	{
-		Mark r = new Mark();
-		String[] spl = row.split(",");
+        String[] spl = row.split(",");
+
+        if(spl.length < 4)
+            return; // riga malformata
+
+        Mark r = new Mark();
+        r.setSubject(spl[0]);
+        r.setValue(Integer.parseInt(spl[1]));
+        r.setDay(LocalDate.parse(spl[2]));
+        r.setStudentId(Long.parseLong(spl[3]));
+
+        content.add(r);
+
 		//TODO riempimento dell'oggetto con array splittato
 //		r.setId(Long.parseLong(spl[0])); // nuovo campo id
 //		r.setCustomerFullName(spl[1]);
@@ -63,13 +86,15 @@ public class RepositoryMarkCsv
 //		r.setDiscountPercentage(Integer.parseInt(spl[4]));
 //		r.setDay(LocalDate.parse(spl[5]));
 //		r.setRouteId(Long.parseLong(spl[6]));
-		content.add(r);
 	}
 
 	private void sync()
 	{
 		StringBuilder builder = new StringBuilder();
 		//todo intestazione
+        builder.append("Subject,value,day,studentId");
+
+
 //		builder.append("id,customerFullName,seat,obliterated,discountPercentage,day,routeId");
 
 		for(Mark r:content)
@@ -98,6 +123,10 @@ public class RepositoryMarkCsv
 //		builder.append(r.getDiscountPercentage()).append(",");
 //		builder.append(r.getDay()).append(",");
 //		builder.append(r.getRouteId()).append(",");
-		return builder.toString();
+        builder.append(r.getSubject()).append(",");
+        builder.append(r.getValue()).append(",");
+        builder.append(r.getDay()).append(",");
+        builder.append(r.getStudentId());
+        return builder.toString();
 	}
 }

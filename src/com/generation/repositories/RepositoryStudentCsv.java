@@ -5,6 +5,7 @@ import com.generation.entities.Student;
 import com.generation.library.FileReader;
 
 import java.io.FileWriter;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class RepositoryStudentCsv
@@ -13,7 +14,18 @@ public class RepositoryStudentCsv
 	private String fileName;
 	private RepositoryMarkCsv markRepo = new RepositoryMarkCsv("marks.csv");
 
-	public RepositoryStudentCsv(String fileName)
+    private long id;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+
+    public RepositoryStudentCsv(String fileName)
 	{
 		this.fileName = fileName;
 
@@ -69,6 +81,10 @@ public class RepositoryStudentCsv
 //		r.setDiscountPercentage(Integer.parseInt(spl[4]));
 //		r.setDay(LocalDate.parse(spl[5]));
 //		r.setRouteId(Long.parseLong(spl[6]));
+        r.setId(Long.parseLong(spl[0]));
+        r.setName(spl[1]);
+        r.setSurname(spl[2]);
+        r.setDob(LocalDate.parse(spl[3]));
 		content.add(r);
 	}
 
