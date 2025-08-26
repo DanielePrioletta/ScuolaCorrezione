@@ -23,7 +23,7 @@ public class Mark
 
     private Student student;
 
-    public Mark (String subject,int value,LocalDate day,Student student)
+    public Mark ()
     {
         this.subject =subject;
         setValue(value);
