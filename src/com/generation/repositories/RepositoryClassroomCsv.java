@@ -87,7 +87,6 @@ public class RepositoryClassroomCsv
         if(spl.length < 3)
             return;
 
-        Classroom r = new Classroom();
         r.setId(Long.parseLong(spl[0]));
         r.setYear(Integer.parseInt(spl[1]));
         r.setSection(spl[2].charAt(0));

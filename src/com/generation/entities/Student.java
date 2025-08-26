@@ -25,20 +25,35 @@ public class Student
 	 * Come quello nei treni per aggiungere ticket a Route
 	 * Ricordatevi anche di fare il setter di Student bene in Mark
 	 */
+    private Long id;
 	private String name;
     private String surname;
     private LocalDate dob;
 
     private Classroom classroom;
+    private Long classroomId;
     private ArrayList<Mark> marks;
 
-    public Student (String name, String surname,LocalDate dob,Classroom classroom)
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+
+    public Student ()
     {
-        this.name = name;
-        this.surname = surname;
-        this.dob = dob;
-        this.classroom = classroom;
         this.marks = new ArrayList<>();
+    }
+
+    public Long getClassroomId() {
+        return classroomId;
+    }
+
+    public void setClassroomId(Long classroomId) {
+        this.classroomId = classroomId;
     }
 
     public String getName ()
@@ -74,7 +89,11 @@ public class Student
     }
     public void setClassroom(Classroom classroom)
     {
+        if (this.classroom== classroom)
+            return;
         this.classroom = classroom;
+        this.classroomId = classroom.getId();
+        classroom.addStudent(this);
     }
 
     public ArrayList<Mark> getMarks()
@@ -84,7 +103,7 @@ public class Student
 
     public void addMark(Mark m)
 	{
-        if (m != null)
+        if (m != null && !marks.contains(m))
         {
             marks.add(m);
             m.setStudent(this);
@@ -100,10 +119,10 @@ public class Student
 		if (marks.isEmpty())
             return 0;
 
-        int sum = 0;
+        double sum = 0;
         for (Mark m : marks)
             sum += m.getValue();
-        return (double) sum/marks.size();
+        return sum/marks.size();
 	}
 
 	/**
@@ -143,10 +162,17 @@ public class Student
 	{
 		HashMap<String,ArrayList<Integer>> temp = new HashMap<>();
         for (Mark m : marks)
-        {
-            temp.putIfAbsent(m.getSubject(), new ArrayList<>());
-            temp.get(m.getSubject()).add(m.getValue());
-        }
+            if(!temp.containsKey(m.getSubject()))
+            {
+                ArrayList<Integer> voti = new ArrayList<>();
+                voti.add(m.getValue());
+                temp.put(m.getSubject(),voti);
+            }
+            else
+                temp.get(m.getSubject()).add(m.getValue());
+
+
+
         HashMap <String,Double> result = new HashMap<>();
         for (String subject : temp.keySet())
         {
@@ -164,7 +190,6 @@ public class Student
                 "name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
                 ", dob=" + dob +
-                ", classroom=" + (classroom != null ? classroom.getName() : "N/A") +
                 ", marks=" + marks.size() +
                 '}';
     }

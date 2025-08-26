@@ -17,18 +17,28 @@ import java.time.LocalDate;
  */
 public class Mark
 {
+    private Long id;
     private String subject;
     private int value;
     private LocalDate day;
 
     private Student student;
+    private long studentId;
 
-    public Mark ()
-    {
-        this.subject =subject;
-        setValue(value);
-        this.day = day;
-        this.student = student;
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public long getStudentId() {
+        return studentId;
+    }
+
+    public void setStudentId(long studentId) {
+        this.studentId = studentId;
     }
 
     public String getSubject ()
@@ -68,11 +78,15 @@ public class Mark
 
     public void setStudent(Student student)
     {
+        if (this.student== student)
+            return;
         this.student = student;
+        this.studentId = student.getId();
+        student.addMark(this);
     }
     public boolean isSufficient()
     {
-        return value > 6;
+        return value >= 6;
     }
 
     /**

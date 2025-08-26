@@ -13,16 +13,23 @@ import java.util.ArrayList;
  */
 public class Classroom
 {
+    private Long id; // PK
     private int year;
     private char section;
 
     private ArrayList<Student> students;
 
-    public Classroom (int year,char section)
+    public Classroom ()
     {
-        this.year = year;
-        this.section = section;
         this.students =new ArrayList<>();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public int getYear() {

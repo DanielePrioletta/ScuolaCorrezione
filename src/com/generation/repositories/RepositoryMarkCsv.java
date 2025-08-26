@@ -67,14 +67,15 @@ public class RepositoryMarkCsv
 	{
         String[] spl = row.split(",");
 
-        if(spl.length < 4)
+        if(spl.length < 5)
             return; // riga malformata
 
         Mark r = new Mark();
-        r.setSubject(spl[0]);
-        r.setValue(Integer.parseInt(spl[1]));
-        r.setDay(LocalDate.parse(spl[2]));
-        r.setStudentId(Long.parseLong(spl[3]));
+        r.setId(Long.parseLong(spl[0]));
+        r.setStudentId(Long.parseLong(spl[1]));
+        r.setSubject(spl[2]);
+        r.setValue(Integer.parseInt(spl[3]));
+        r.setDay(LocalDate.parse(spl[4]));
 
         content.add(r);
 

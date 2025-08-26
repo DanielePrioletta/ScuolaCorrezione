@@ -85,6 +85,7 @@ public class RepositoryStudentCsv
         r.setName(spl[1]);
         r.setSurname(spl[2]);
         r.setDob(LocalDate.parse(spl[3]));
+        r.setClassroomId(Long.parseLong(spl[4]));
 		content.add(r);
 	}
 
@@ -121,7 +122,6 @@ public class RepositoryStudentCsv
 //		builder.append(r.getDiscountPercentage()).append(",");
 //		builder.append(r.getDay()).append(",");
 //		builder.append(r.getRouteId()).append(",");
-        StringBuilder builder = new StringBuilder();
         builder.append(r.getId()).append(",");
         builder.append(r.getName()).append(",");
         builder.append(r.getSurname()).append(",");
