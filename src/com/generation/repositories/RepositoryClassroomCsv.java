@@ -131,7 +131,6 @@ public class RepositoryClassroomCsv
         builder.append(r.getId()).append(",");
         builder.append(r.getYear()).append(",");
         builder.append(r.getSection());
-
 //		builder.append(r.getId()).append(",");
 //		builder.append(r.getCustomerFullName()).append(",");
 //		builder.append(r.getSeat()).append(",");
