@@ -14,7 +14,28 @@ public class RepositoryClassroomCsv
 	private String fileName;
 	private RepositoryStudentCsv studentRepo = new RepositoryStudentCsv("students.csv");
 
-	public RepositoryClassroomCsv(String fileName)
+    private long id;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    private long classroomId;
+
+    public long getClassroomId() {
+        return classroomId;
+    }
+
+    public void setClassroomId(long classroomId) {
+        this.classroomId = classroomId;
+    }
+
+
+    public RepositoryClassroomCsv(String fileName)
 	{
 		this.fileName = fileName;
 
@@ -63,6 +84,13 @@ public class RepositoryClassroomCsv
 		Classroom r = new Classroom();
 		String[] spl = row.split(",");
 		//TODO riempimento dell'oggetto con array splittato
+        if(spl.length < 3)
+            return;
+
+        Classroom r = new Classroom();
+        r.setId(Long.parseLong(spl[0]));
+        r.setYear(Integer.parseInt(spl[1]));
+        r.setSection(spl[2].charAt(0));
 //		r.setId(Long.parseLong(spl[0])); // nuovo campo id
 //		r.setCustomerFullName(spl[1]);
 //		r.setSeat(spl[2]);
@@ -78,6 +106,8 @@ public class RepositoryClassroomCsv
 		StringBuilder builder = new StringBuilder();
 		//todo intestazione
 //		builder.append("id,customerFullName,seat,obliterated,discountPercentage,day,routeId");
+
+        builder.append("id,year,section");
 
 		for(Classroom r:content)
 			builder.append("\n").append(convertClassroomToRow(r));
@@ -98,6 +128,10 @@ public class RepositoryClassroomCsv
 	{
 		StringBuilder builder = new StringBuilder();
 		//TODO creazione riga csv
+        builder.append(r.getId()).append(",");
+        builder.append(r.getYear()).append(",");
+        builder.append(r.getSection());
+
 //		builder.append(r.getId()).append(",");
 //		builder.append(r.getCustomerFullName()).append(",");
 //		builder.append(r.getSeat()).append(",");

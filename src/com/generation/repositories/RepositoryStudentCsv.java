@@ -93,6 +93,7 @@ public class RepositoryStudentCsv
 		StringBuilder builder = new StringBuilder();
 		//todo intestazione
 //		builder.append("id,customerFullName,seat,obliterated,discountPercentage,day,routeId");
+        builder.append("id,name,surname,dob");
 
 		for(Student r:content)
 			builder.append("\n").append(convertStudentToRow(r));
@@ -120,6 +121,11 @@ public class RepositoryStudentCsv
 //		builder.append(r.getDiscountPercentage()).append(",");
 //		builder.append(r.getDay()).append(",");
 //		builder.append(r.getRouteId()).append(",");
-		return builder.toString();
+        StringBuilder builder = new StringBuilder();
+        builder.append(r.getId()).append(",");
+        builder.append(r.getName()).append(",");
+        builder.append(r.getSurname()).append(",");
+        builder.append(r.getDob());
+        return builder.toString();
 	}
 }
